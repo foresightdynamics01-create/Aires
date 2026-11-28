@@ -57,7 +57,7 @@ test('chat explains an unavailable AI service and allows retry', async ({
   await page.goto('/');
   await page.getByRole('button', { name: 'AI Assistant', exact: true }).click();
   await page
-    .getByLabel('Ask AirWise a question')
+    .getByLabel('Ask Aires a question')
     .fill('How can I plan my commute?');
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();

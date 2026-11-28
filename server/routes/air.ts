@@ -64,7 +64,7 @@ export function registerAirRoutes(
           buildDemoAirQuality(
             city,
             scale,
-            'Demo Mode is active. Values below are sample figures for exploring AirWise, not live station readings.',
+            'Demo Mode is active. Values below are sample figures for exploring Aires, not live station readings.',
           ),
         );
         return;

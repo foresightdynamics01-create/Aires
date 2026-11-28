@@ -158,7 +158,7 @@ export function ImpactPage({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1F2937]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F1F5F9]">
           My Positive Impact
         </h1>
         <p className="text-sm sm:text-base text-[#4B5563]">
@@ -168,42 +168,42 @@ export function ImpactPage({
 
       {/* 3 Compact Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5">
-          <div className="text-xs font-medium text-[#4B5563]">
+        <div className="bg-[#121921] border border-[#202D3A] rounded-2xl p-5">
+          <div className="text-xs font-medium text-[#94A3B8]">
             Sustainable actions completed
           </div>
-          <div className="mt-2 text-3xl font-bold text-[#1F2937] tabular-nums">
+          <div className="mt-2 text-3xl font-bold text-[#F1F5F9] tabular-nums">
             {totalSustainableActions}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5">
-          <div className="text-xs font-medium text-[#4B5563]">
+        <div className="bg-[#121921] border border-[#202D3A] rounded-2xl p-5">
+          <div className="text-xs font-medium text-[#94A3B8]">
             Estimated CO2e emissions avoided
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="text-3xl font-bold text-[#23634D] tabular-nums">
+            <span className="text-3xl font-bold text-[#34D399] tabular-nums">
               {totalCo2AvoidedKg.toFixed(1)}
             </span>
-            <span className="text-sm font-medium text-[#4B5563]">kg CO2e</span>
+            <span className="text-sm font-medium text-[#94A3B8]">kg CO2e</span>
           </div>
         </div>
 
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5">
-          <div className="text-xs font-medium text-[#4B5563]">
+        <div className="bg-[#121921] border border-[#202D3A] rounded-2xl p-5">
+          <div className="text-xs font-medium text-[#94A3B8]">
             Cleaner-air habits completed
           </div>
-          <div className="mt-2 text-3xl font-bold text-[#1F2937] tabular-nums">
+          <div className="mt-2 text-3xl font-bold text-[#F1F5F9] tabular-nums">
             {totalHabitsLogged}
           </div>
         </div>
       </div>
 
       {/* Interactive Trip CO2e Estimator & Quick Action Logger */}
-      <section className="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-6 space-y-5">
+      <section className="bg-[#121921] border border-[#202D3A] rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#1F2937]">
+            <h2 className="text-base font-semibold text-[#F1F5F9]">
               Log a positive choice
             </h2>
             <p className="text-xs sm:text-sm text-[#4B5563]">
@@ -215,7 +215,7 @@ export function ImpactPage({
           <div
             role="group"
             aria-label="Entry type"
-            className="flex items-center p-1 rounded-xl bg-[#F8FAF9] border border-[#E5E7EB] self-start"
+            className="flex items-center p-1 rounded-xl bg-[#0F1720] border border-[#202D3A] self-start"
           >
             <button
               type="button"
@@ -223,8 +223,8 @@ export function ImpactPage({
               onClick={() => setEntryTab('trip')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 entryTab === 'trip'
-                  ? 'bg-white text-[#1F2937] shadow-xs border border-[#E5E7EB]'
-                  : 'text-[#4B5563] hover:text-[#1F2937]'
+                  ? 'bg-[#121921] text-[#F1F5F9] shadow-xs border border-[#243342]'
+                  : 'text-[#94A3B8] hover:text-[#F1F5F9]'
               }`}
             >
               Low-emission trip
@@ -235,8 +235,8 @@ export function ImpactPage({
               onClick={() => setEntryTab('action')}
               className={`min-h-[44px] px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 entryTab === 'action'
-                  ? 'bg-white text-[#1F2937] shadow-xs border border-[#E5E7EB]'
-                  : 'text-[#4B5563] hover:text-[#1F2937]'
+                  ? 'bg-[#121921] text-[#F1F5F9] shadow-xs border border-[#243342]'
+                  : 'text-[#94A3B8] hover:text-[#F1F5F9]'
               }`}
             >
               Clean-air action
@@ -250,7 +250,7 @@ export function ImpactPage({
               <div>
                 <label
                   htmlFor="trip-distance"
-                  className="block text-xs font-medium text-[#374151] mb-1.5"
+                  className="block text-xs font-medium text-[#94A3B8] mb-1.5"
                 >
                   Approximate distance (km)
                 </label>
@@ -268,13 +268,13 @@ export function ImpactPage({
                   onChange={(e) => setDistanceKm(e.target.value)}
                   onBlur={() => setDistanceTouched(true)}
                   placeholder="e.g. 8"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] focus:bg-white focus:border-[#2E7D62] text-sm text-[#1F2937] tabular-nums focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#243342] bg-[#16222E] focus:bg-[#1A2634] focus:border-[#10B981] text-sm text-[#F1F5F9] tabular-nums focus:outline-none"
                 />
                 {showDistanceError && (
                   <p
                     id="trip-distance-error"
                     role="alert"
-                    className="mt-1.5 text-xs text-[#9A3412]"
+                    className="mt-1.5 text-xs text-[#FB923C]"
                   >
                     Enter a distance between 0.1 and{' '}
                     {LIMITS.MAX_TRIP_DISTANCE_KM} km.
@@ -285,7 +285,7 @@ export function ImpactPage({
               <div>
                 <label
                   htmlFor="replaced-mode"
-                  className="block text-xs font-medium text-[#374151] mb-1.5"
+                  className="block text-xs font-medium text-[#94A3B8] mb-1.5"
                 >
                   Instead of
                 </label>
@@ -295,7 +295,7 @@ export function ImpactPage({
                   onChange={(e) =>
                     setReplacedMode(e.target.value as ReplacedMode)
                   }
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] focus:bg-white focus:border-[#2E7D62] text-sm text-[#1F2937] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#243342] bg-[#16222E] focus:bg-[#1A2634] focus:border-[#10B981] text-sm text-[#F1F5F9] focus:outline-none"
                 >
                   <option value="privateCar">
                     Private car ({emissionFactors.privateCarGPerKm} g/km)
@@ -309,7 +309,7 @@ export function ImpactPage({
               <div>
                 <label
                   htmlFor="chosen-mode"
-                  className="block text-xs font-medium text-[#374151] mb-1.5"
+                  className="block text-xs font-medium text-[#94A3B8] mb-1.5"
                 >
                   I chose
                 </label>
@@ -317,7 +317,7 @@ export function ImpactPage({
                   id="chosen-mode"
                   value={chosenMode}
                   onChange={(e) => setChosenMode(e.target.value as ChosenMode)}
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] focus:bg-white focus:border-[#2E7D62] text-sm text-[#1F2937] focus:outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-[#243342] bg-[#16222E] focus:bg-[#1A2634] focus:border-[#10B981] text-sm text-[#F1F5F9] focus:outline-none"
                 >
                   <option value="publicTransit">
                     Public transport ({emissionFactors.publicTransitGPerKm}{' '}
@@ -334,7 +334,7 @@ export function ImpactPage({
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-              <p className="text-xs text-[#4B5563] tabular-nums">
+              <p className="text-xs text-[#94A3B8] tabular-nums">
                 {validDistance
                   ? chosenFactorNotLower
                     ? 'Estimated emissions avoided: 0.00 kg CO2e (chosen factor is not lower than replaced mode).'
@@ -344,7 +344,7 @@ export function ImpactPage({
               <button
                 type="submit"
                 disabled={!validDistance}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#2E7D62] text-white text-sm font-medium hover:bg-[#24654F] disabled:opacity-40 transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#059669] text-white text-sm font-medium hover:bg-[#047857] disabled:opacity-40 transition-colors inline-flex items-center justify-center gap-2 shrink-0"
               >
                 <Plus className="w-4 h-4" aria-hidden="true" />
                 <span>Log trip</span>
@@ -359,7 +359,7 @@ export function ImpactPage({
                   key={preset}
                   type="button"
                   onClick={() => handleLogQuickAction(preset)}
-                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] hover:bg-[#EEF6F2] hover:border-[#2E7D62] text-xs sm:text-sm text-[#1F2937] text-left transition-colors"
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#243342] bg-[#16222E] hover:bg-[#133328] hover:border-[#10B981] text-xs sm:text-sm text-[#CBD5E1] text-left transition-colors"
                 >
                   + {preset}
                 </button>
@@ -380,12 +380,12 @@ export function ImpactPage({
                 onChange={(e) => setCustomAction(e.target.value)}
                 placeholder="Or describe another clean-air step you took…"
                 aria-label="Custom sustainable action"
-                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] focus:bg-white focus:border-[#2E7D62] text-sm text-[#1F2937] focus:outline-none"
+                className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-[#243342] bg-[#16222E] focus:bg-[#1A2634] focus:border-[#10B981] text-sm text-[#F1F5F9] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!customAction.trim()}
-                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#2E7D62] text-white text-sm font-medium hover:bg-[#24654F] disabled:opacity-40 transition-colors shrink-0"
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#059669] text-white text-sm font-medium hover:bg-[#047857] disabled:opacity-40 transition-colors shrink-0"
               >
                 Add
               </button>
@@ -394,12 +394,12 @@ export function ImpactPage({
         )}
 
         {/* Transparent & configurable assumptions */}
-        <div className="pt-3 border-t border-[#E5E7EB]">
+        <div className="pt-3 border-t border-[#1E293B]">
           <button
             type="button"
             aria-expanded={showAssumptions}
             onClick={() => setShowAssumptions((prev) => !prev)}
-            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#4B5563] hover:text-[#1F2937] transition-colors"
+            className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-[#F1F5F9] transition-colors"
           >
             <span>Assumptions & configurable emissions factors</span>
             {showAssumptions ? (
@@ -410,10 +410,10 @@ export function ImpactPage({
           </button>
 
           {showAssumptions && (
-            <div className="mt-3 p-4 rounded-xl bg-[#F8FAF9] border border-[#E5E7EB] space-y-4 text-xs text-[#374151]">
+            <div className="mt-3 p-4 rounded-xl bg-[#0F1720] border border-[#202D3A] space-y-4 text-xs text-[#CBD5E1]">
               <p className="leading-relaxed">
                 CO2e savings are rough estimates calculated as{' '}
-                <code className="font-mono text-[#1F2937]">
+                <code className="font-mono text-[#F1F5F9]">
                   (replaced_factor − chosen_factor) × distance_km
                 </code>
                 . Real-world emissions depend on vehicle fuel, occupancy, and
@@ -424,7 +424,7 @@ export function ImpactPage({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {FACTOR_FIELDS.map(({ key, label }) => (
                   <label key={key} className="block space-y-1">
-                    <span className="block font-medium text-[#1F2937]">
+                    <span className="block font-medium text-[#F1F5F9]">
                       {label}
                     </span>
                     <input
@@ -437,7 +437,7 @@ export function ImpactPage({
                           [key]: Math.max(0, Number(e.target.value) || 0),
                         })
                       }
-                      className="w-full min-h-[44px] px-2.5 py-1 rounded-lg border border-[#E5E7EB] bg-white tabular-nums text-[#1F2937]"
+                      className="w-full min-h-[44px] px-2.5 py-1 rounded-lg border border-[#243342] bg-[#16222E] tabular-nums text-[#F1F5F9]"
                     />
                   </label>
                 ))}
@@ -446,7 +446,7 @@ export function ImpactPage({
               <button
                 type="button"
                 onClick={() => onUpdateFactors(DEFAULT_EMISSION_FACTORS)}
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#23634D] hover:underline"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-medium text-[#34D399] hover:underline"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Reset to default factors</span>
@@ -458,12 +458,12 @@ export function ImpactPage({
 
       {/* Completed actions list */}
       <section className="space-y-3">
-        <h2 className="text-base font-semibold text-[#1F2937]">
+        <h2 className="text-base font-semibold text-[#F1F5F9]">
           Completed actions
         </h2>
 
         {actions.length === 0 ? (
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 text-center space-y-1.5">
+          <div className="bg-[#121921] border border-[#202D3A] rounded-2xl p-6 text-center space-y-1.5">
             <p className="text-sm font-medium text-[#1F2937]">
               No actions logged yet
             </p>
@@ -473,7 +473,7 @@ export function ImpactPage({
             </p>
           </div>
         ) : (
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl divide-y divide-[#E5E7EB]">
+          <div className="bg-[#121921] border border-[#202D3A] rounded-2xl divide-y divide-[#202D3A]">
             {actions.map((item) => (
               <div
                 key={item.id}
@@ -481,19 +481,19 @@ export function ImpactPage({
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <CheckCircle2
-                    className="w-4 h-4 text-[#2E7D62] shrink-0 mt-1"
+                    className="w-4 h-4 text-[#10B981] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm text-[#1F2937]">{item.description}</p>
-                    <p className="text-xs text-[#4B5563] mt-0.5 tabular-nums">
+                    <p className="text-sm text-[#F1F5F9]">{item.description}</p>
+                    <p className="text-xs text-[#94A3B8] mt-0.5 tabular-nums">
                       {formatActionDate(item.timestamp)}
                       {item.co2AvoidedKg > 0 && (
                         <>
                           <span aria-hidden="true" className="mx-1.5">
                             ·
                           </span>
-                          <span className="text-[#23634D] font-medium">
+                          <span className="text-[#34D399] font-medium">
                             ~{item.co2AvoidedKg.toFixed(2)} kg CO2e avoided
                           </span>
                         </>
@@ -506,7 +506,7 @@ export function ImpactPage({
                   type="button"
                   onClick={() => onRemoveAction(item.id)}
                   aria-label={`Remove action: ${item.description}`}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#4B5563] hover:text-[#991B1B] hover:bg-[#FEF2F2] transition-colors shrink-0"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#94A3B8] hover:text-[#F87171] hover:bg-[#450A0A]/40 transition-colors shrink-0"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -516,8 +516,8 @@ export function ImpactPage({
         )}
       </section>
 
-      <div className="py-2 flex items-center justify-center gap-2 text-sm text-[#4B5563]">
-        <Leaf className="w-4 h-4 text-[#2E7D62]" aria-hidden="true" />
+      <div className="py-2 flex items-center justify-center gap-2 text-sm text-[#94A3B8]">
+        <Leaf className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
         <span>Small choices can make a meaningful difference.</span>
       </div>
     </div>

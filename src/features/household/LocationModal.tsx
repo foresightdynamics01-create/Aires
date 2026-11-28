@@ -150,7 +150,7 @@ export function LocationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-[2px] p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-0 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -161,17 +161,17 @@ export function LocationModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="location-modal-title"
-        className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-2xl border border-[#E5E7EB] shadow-lg overflow-hidden max-h-[88vh] flex flex-col"
+        className="w-full sm:max-w-lg bg-[#121921] rounded-t-3xl sm:rounded-2xl border border-[#202D3A] shadow-2xl overflow-hidden max-h-[88vh] flex flex-col"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5E7EB]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#202D3A]">
           <div>
             <h2
               id="location-modal-title"
-              className="text-lg font-semibold text-[#1F2937]"
+              className="text-lg font-semibold text-[#F1F5F9]"
             >
               Choose your location
             </h2>
-            <p className="text-xs text-[#4B5563] mt-0.5">
+            <p className="text-xs text-[#94A3B8] mt-0.5">
               Select a city or use your current location
             </p>
           </div>
@@ -179,7 +179,7 @@ export function LocationModal({
             type="button"
             onClick={onClose}
             aria-label="Close location dialog"
-            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#4B5563] hover:text-[#1F2937] hover:bg-[#F8FAF9] transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#182330] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -190,7 +190,7 @@ export function LocationModal({
             type="button"
             onClick={handleUseCurrentLocation}
             disabled={locating}
-            className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#EEF6F2] text-[#23634D] font-medium text-sm border border-[#CFE4DA] hover:bg-[#E2EFE8] transition-colors disabled:opacity-60"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#133328] text-[#34D399] font-medium text-sm border border-[#059669] hover:bg-[#183F32] transition-colors disabled:opacity-60"
           >
             {locating ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -205,14 +205,14 @@ export function LocationModal({
           {geoError && (
             <p
               role="alert"
-              className="text-sm text-[#9A3412] bg-[#FFF3ED] border border-[#F7CDB9] rounded-xl px-3.5 py-2.5"
+              className="text-sm text-[#FB923C] bg-[#7C2D12]/40 border border-[#9A3412] rounded-xl px-3.5 py-2.5"
             >
               {geoError}
             </p>
           )}
 
           <div className="relative">
-            <Search className="w-4 h-4 text-[#4B5563] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
@@ -220,18 +220,18 @@ export function LocationModal({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search any city (e.g. Delhi, Mumbai, Kolkata, Noida)"
               aria-label="Search city"
-              className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] text-sm text-[#1F2937] placeholder:text-[#6B7280] focus:bg-white focus:border-[#2E7D62] focus:outline-none"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl border border-[#243342] bg-[#16222E] text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:bg-[#1A2634] focus:border-[#10B981] focus:outline-none"
             />
           </div>
 
           {searchNotice && (
-            <p role="status" className="text-xs text-[#4B5563]">
+            <p role="status" className="text-xs text-[#94A3B8]">
               {searchNotice}
             </p>
           )}
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-medium text-[#4B5563] px-1">
+            <div className="flex items-center justify-between text-xs font-medium text-[#94A3B8] px-1">
               <span>{query.trim() ? 'Matching cities' : 'Popular cities'}</span>
               {searching && (
                 <span className="inline-flex items-center gap-1" role="status">
@@ -242,11 +242,11 @@ export function LocationModal({
             </div>
 
             {results.length === 0 && !searching ? (
-              <div className="py-6 text-center text-sm text-[#4B5563] border border-dashed border-[#E5E7EB] rounded-xl">
+              <div className="py-6 text-center text-sm text-[#94A3B8] border border-dashed border-[#243342] rounded-xl">
                 No matching cities found. Try another spelling.
               </div>
             ) : (
-              <div className="divide-y divide-[#E5E7EB] border border-[#E5E7EB] rounded-xl overflow-hidden bg-white">
+              <div className="divide-y divide-[#202D3A] border border-[#202D3A] rounded-xl overflow-hidden bg-[#16222E]">
                 {results.map((city) => {
                   const isActive =
                     city.name === currentCity.name &&
@@ -261,14 +261,14 @@ export function LocationModal({
                       }}
                       className={`w-full min-h-[48px] px-4 py-2.5 flex items-center justify-between text-left transition-colors ${
                         isActive
-                          ? 'bg-[#EEF6F2] text-[#1F2937]'
-                          : 'hover:bg-[#F8FAF9] text-[#1F2937]'
+                          ? 'bg-[#133328] text-[#34D399]'
+                          : 'hover:bg-[#1A2634] text-[#E2E8F0]'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <MapPin
                           className={`w-4 h-4 shrink-0 ${
-                            isActive ? 'text-[#2E7D62]' : 'text-[#4B5563]'
+                            isActive ? 'text-[#34D399]' : 'text-[#94A3B8]'
                           }`}
                         />
                         <div className="min-w-0">
@@ -276,7 +276,7 @@ export function LocationModal({
                             {city.name}
                             {city.isSample ? ' (Sample City)' : ''}
                           </div>
-                          <div className="text-xs text-[#4B5563] truncate">
+                          <div className="text-xs text-[#94A3B8] truncate">
                             {[city.region, city.country]
                               .filter(Boolean)
                               .join(', ')}
@@ -284,7 +284,7 @@ export function LocationModal({
                         </div>
                       </div>
                       {isActive && (
-                        <span className="text-xs font-medium text-[#23634D] shrink-0 ml-2">
+                        <span className="text-xs font-medium text-[#34D399] shrink-0 ml-2">
                           Selected
                         </span>
                       )}
@@ -295,12 +295,12 @@ export function LocationModal({
             )}
           </div>
 
-          <div className="pt-2 border-t border-[#E5E7EB] flex items-center justify-between gap-4">
+          <div className="pt-2 border-t border-[#202D3A] flex items-center justify-between gap-4">
             <div>
-              <div className="text-sm font-medium text-[#1F2937]">
+              <div className="text-sm font-medium text-[#F1F5F9]">
                 Demo Mode (Sample Data)
               </div>
-              <div className="text-xs text-[#4B5563]">
+              <div className="text-xs text-[#94A3B8]">
                 Preview the app with clearly labeled sample readings
               </div>
             </div>
@@ -311,8 +311,8 @@ export function LocationModal({
               onClick={() => onToggleDemoMode(!demoMode)}
               className={`min-h-[44px] px-4 rounded-xl text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
                 demoMode
-                  ? 'bg-[#2E7D62] text-white border-[#2E7D62]'
-                  : 'bg-[#F8FAF9] text-[#1F2937] border-[#E5E7EB] hover:bg-[#EEF6F2]'
+                  ? 'bg-[#059669] text-white border-[#10B981]'
+                  : 'bg-[#16222E] text-[#94A3B8] border-[#243342] hover:bg-[#1A2634] hover:text-[#F1F5F9]'
               }`}
             >
               {demoMode ? 'Demo On' : 'Demo Off'}

@@ -400,7 +400,7 @@ export async function reverseGeocode(
       url.searchParams.set('zoom', '10');
 
       const response = await fetchImpl(url.toString(), {
-        headers: { 'User-Agent': 'AirWise-UrbanAirAssistant/1.0' },
+        headers: { 'User-Agent': 'Aires-UrbanAirAssistant/1.0' },
         signal: controller.signal,
       });
 

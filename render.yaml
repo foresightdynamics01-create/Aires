@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: airwise
+    name: aires
     runtime: node
     plan: free
     buildCommand: npm ci --include=dev && npm run build

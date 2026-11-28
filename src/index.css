@@ -9,9 +9,15 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f8faf9;
-    color: #1f2937;
+    background-color: #0b0f14;
+    color: #f1f5f9;
+    color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #0b0f14;
+    color: #f1f5f9;
   }
 
   button:focus-visible,
@@ -20,7 +26,7 @@
   select:focus-visible,
   textarea:focus-visible,
   [tabindex]:focus-visible {
-    outline: 2px solid #2e7d62;
+    outline: 2px solid #10b981;
     outline-offset: 2px;
   }
 }
@@ -47,15 +53,17 @@
 .overview-heading {
   padding: clamp(1.25rem, 4vw, 3rem);
   border-radius: 1.5rem;
-  background: linear-gradient(115deg, #163b43, #185654 72%, #246861);
+  background: linear-gradient(135deg, #09201a 0%, #0d2f27 60%, #134438 100%);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.4);
 }
 .overview-heading h1 {
-  color: white;
+  color: #f8fafc;
   font-size: clamp(2rem, 5vw, 3.75rem);
   line-height: 1.05;
 }
 .overview-heading p {
-  color: #d6efea;
+  color: #a7f3d0;
   margin-top: 0.65rem;
 }
 main h1 {
@@ -63,7 +71,7 @@ main h1 {
 }
 @media (min-width: 900px) {
   body {
-    background: #eef3f1;
+    background: #0b0f14;
   }
   main {
     padding-inline: 2rem;
@@ -75,8 +83,8 @@ main h1 {
     position: fixed;
     inset: 0 auto 0 0;
     width: 13rem;
-    background: #f4f8f6;
-    border-right: 1px solid #ccdcd5;
+    background: #0f1720;
+    border-right: 1px solid #1e293b;
   }
   .desktop-navigation > div {
     height: 100%;
@@ -95,8 +103,8 @@ main h1 {
     border-radius: 0.7rem;
   }
   .desktop-navigation nav [aria-current] {
-    background: #dcebe4;
-    color: #163f34;
+    background: #133328;
+    color: #34d399;
   }
   .desktop-navigation nav button span {
     display: none;

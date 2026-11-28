@@ -19,7 +19,7 @@ export function AqiArcGauge({
   detailsExpanded,
   onToggleDetails,
 }: AqiArcGaugeProps) {
-  const gradId = `airwiseArcGrad-${useId().replace(/:/g, '')}`;
+  const gradId = `airesArcGrad-${useId().replace(/:/g, '')}`;
   const style = getSeverityStyle(severityLevel);
   // Map AQI 0-350+ onto a 180-degree semicircle
   const ratio = Math.min(1, Math.max(0.03, aqi / 350));
@@ -63,16 +63,16 @@ export function AqiArcGauge({
         >
           <path
             d="M4 22C4 12.5 10.5 6 19 6C19 14.5 12.5 22 4 22Z"
-            fill="#2E7D62"
+            fill="#10B981"
           />
           <path
             d="M17 14C17 8.5 21 4 26 4C26 9.5 22 14 17 14Z"
-            fill="#56A87D"
+            fill="#34D399"
           />
         </svg>
       </div>
 
-      <div className="mt-1.5 text-xs font-medium text-[#374151]">
+      <div className="mt-1.5 text-xs font-medium text-[#94A3B8]">
         {scale === 'india' ? 'India NAQI' : 'US AQI'}
         <span aria-hidden="true" className="mx-1.5">
           ·
@@ -93,9 +93,9 @@ export function AqiArcGauge({
           <defs>
             <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="#84CC16" />
-              <stop offset="45%" stopColor="#2E7D62" />
-              <stop offset="75%" stopColor="#D97706" />
-              <stop offset="100%" stopColor="#DC2626" />
+              <stop offset="45%" stopColor="#10B981" />
+              <stop offset="75%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#EF4444" />
             </linearGradient>
           </defs>
 
@@ -103,7 +103,7 @@ export function AqiArcGauge({
           <path
             d={`M ${cx - 126} ${cy} A 126 126 0 0 1 ${cx + 126} ${cy}`}
             fill="none"
-            stroke="rgba(31, 41, 55, 0.14)"
+            stroke="rgba(255, 255, 255, 0.16)"
             strokeWidth="1"
           />
           <line
@@ -111,14 +111,14 @@ export function AqiArcGauge({
             y1={cy - 126}
             x2={cx}
             y2={cy - 116}
-            stroke="rgba(31, 41, 55, 0.28)"
+            stroke="rgba(255, 255, 255, 0.3)"
             strokeWidth="1.25"
           />
           <text
             x={cx - 112}
             y={cy - 68}
             textAnchor="middle"
-            className="fill-[#374151] text-[10px] font-medium"
+            className="fill-[#94A3B8] text-[10px] font-medium"
           >
             Low
           </text>
@@ -126,7 +126,7 @@ export function AqiArcGauge({
             x={cx}
             y={cy - 132}
             textAnchor="middle"
-            className="fill-[#374151] text-[10px] font-medium"
+            className="fill-[#94A3B8] text-[10px] font-medium"
           >
             Moderate
           </text>
@@ -134,7 +134,7 @@ export function AqiArcGauge({
             x={cx + 114}
             y={cy - 68}
             textAnchor="middle"
-            className="fill-[#374151] text-[10px] font-medium"
+            className="fill-[#94A3B8] text-[10px] font-medium"
           >
             High
           </text>
@@ -143,7 +143,7 @@ export function AqiArcGauge({
           <path
             d={`M ${startX} ${startY} A ${r} ${r} 0 0 1 ${endX} ${endY}`}
             fill="none"
-            stroke="rgba(31, 41, 55, 0.08)"
+            stroke="rgba(255, 255, 255, 0.1)"
             strokeWidth="14"
             strokeLinecap="round"
           />
@@ -165,7 +165,7 @@ export function AqiArcGauge({
             cx={markerX}
             cy={markerY}
             r="7"
-            fill="#FFFFFF"
+            fill="#121921"
             stroke={style.accentHex}
             strokeWidth="3.5"
           />
@@ -175,7 +175,7 @@ export function AqiArcGauge({
           type="button"
           onClick={onToggleDetails}
           aria-expanded={detailsExpanded}
-          className="absolute left-1/2 -translate-x-1/2 bottom-1 min-h-[44px] px-4 py-2 rounded-full bg-white/95 hover:bg-white border border-[#D4DFD8] text-xs font-medium text-[#1F2937] shadow-xs transition-colors whitespace-nowrap"
+          className="absolute left-1/2 -translate-x-1/2 bottom-1 min-h-[44px] px-4 py-2 rounded-full bg-[#182330]/95 hover:bg-[#1E2D3E] border border-[#2B3F54] text-xs font-medium text-[#F1F5F9] shadow-md transition-colors whitespace-nowrap"
         >
           {detailsExpanded ? 'Hide details' : 'See more'}
         </button>

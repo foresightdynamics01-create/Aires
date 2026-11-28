@@ -31,7 +31,7 @@ export async function generateChatReply(params: {
     return {
       status: 503,
       error:
-        'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets to use AirWise Assistant.',
+        'Gemini API key is not configured on the server. Please add GEMINI_API_KEY in Settings > Secrets to use Aires Assistant.',
     };
   }
 
@@ -69,7 +69,7 @@ export async function generateChatReply(params: {
     Number.isFinite(locationCity?.longitude) &&
     shouldUseMapsGrounding(message);
 
-  const systemInstruction = `You are AirWise, a friendly, plain-language urban air quality assistant for everyday people and families.
+  const systemInstruction = `You are Aires, a friendly, plain-language urban air quality assistant for everyday people and families.
 
 <verified_context>
 ${aqiBlock}

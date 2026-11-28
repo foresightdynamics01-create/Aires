@@ -31,11 +31,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AirWise server running at http://localhost:${PORT}`);
+    console.log(`Aires server running at http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start AirWise server:', err);
+  console.error('Failed to start Aires server:', err);
   process.exit(1);
 });

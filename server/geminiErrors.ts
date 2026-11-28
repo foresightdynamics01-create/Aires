@@ -139,7 +139,7 @@ export function mapChatErrorToResponse(err: unknown): {
     return {
       status: 504,
       error:
-        'AirWise AI took too long to respond. Please try sending your message again.',
+        'Aires AI took too long to respond. Please try sending your message again.',
     };
   }
   if (
@@ -151,19 +151,19 @@ export function mapChatErrorToResponse(err: unknown): {
     return {
       status: 503,
       error:
-        'AirWise AI is temporarily busy or unreachable right now. Please try sending your message again in a few seconds.',
+        'Aires AI is temporarily busy or unreachable right now. Please try sending your message again in a few seconds.',
     };
   }
   if (info.isBadRequest) {
     return {
       status: 400,
       error:
-        'Your message could not be processed by AirWise AI. Please try rephrasing or starting a new chat.',
+        'Your message could not be processed by Aires AI. Please try rephrasing or starting a new chat.',
     };
   }
   return {
     status: 500,
     error:
-      'Could not reach AirWise AI right now. Please try again in a moment.',
+      'Could not reach Aires AI right now. Please try again in a moment.',
   };
 }

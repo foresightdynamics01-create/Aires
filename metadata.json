@@ -1,5 +1,5 @@
 {
-  "name": "AirWise – Urban Air Quality Assistant",
+  "name": "Aires – Urban Air Quality Assistant",
   "description": "Breathe better, live smarter. A GenAI-powered urban air quality awareness and sustainable living assistant.",
   "requestFramePermissions": ["geolocation", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

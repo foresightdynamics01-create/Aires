@@ -31,7 +31,7 @@ export function AssistantFormattedText({ text }: AssistantFormattedTextProps) {
   }
 
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-[#1F2937]">
+    <div className="space-y-2 text-sm leading-relaxed text-[#E2E8F0]">
       {blocks.map((block, blockIndex) =>
         block.type === 'ul' ? (
           <ul key={blockIndex} className="list-disc pl-5 space-y-1">

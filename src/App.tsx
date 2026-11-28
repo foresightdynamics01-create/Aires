@@ -185,7 +185,7 @@ export default function App() {
   const modalIsOpen = locationModalOpen || preferencesModalOpen;
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] text-[#1F2937] flex flex-col">
+    <div className="min-h-screen bg-[#0B0F14] text-[#F1F5F9] flex flex-col">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-[#2E7D62] focus:text-white focus:text-sm focus:font-medium focus:shadow-md"

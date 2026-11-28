@@ -278,7 +278,7 @@ export function AssistantPage({
           data.error ||
             (res.status === 429
               ? 'Too many AI requests right now. Please wait ~30 seconds and try again.'
-              : 'Unable to get a response from AirWise right now.'),
+              : 'Unable to get a response from Aires right now.'),
         );
       }
 
@@ -297,10 +297,10 @@ export function AssistantPage({
     } catch (err) {
       const errText =
         err instanceof DOMException && err.name === 'AbortError'
-          ? 'AirWise AI took too long to respond. Please try again.'
+          ? 'Aires AI took too long to respond. Please try again.'
           : err instanceof Error
             ? err.message
-            : 'Could not reach AirWise AI right now.';
+            : 'Could not reach Aires AI right now.';
       const errMsg: ChatMessage = {
         id: createId('e'),
         role: 'assistant',
@@ -353,31 +353,31 @@ export function AssistantPage({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-11rem)] md:h-[calc(100vh-8.5rem)] min-h-[480px] bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden shadow-xs">
+    <div className="flex flex-col h-[calc(100vh-11rem)] md:h-[calc(100vh-8.5rem)] min-h-[480px] bg-[#121921] border border-[#202D3A] rounded-2xl overflow-hidden shadow-xs">
       {/* Header */}
-      <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between gap-4 bg-white">
+      <div className="px-5 py-4 border-b border-[#202D3A] flex items-center justify-between gap-4 bg-[#121921]">
         <div className="flex items-center gap-3.5 min-w-0">
           {!avatarFailed ? (
             <img
               src={IMAGE_ASSETS.GUIDE_AVATAR}
-              alt="AirWise guide"
+              alt="Aires guide"
               referrerPolicy="no-referrer"
               onError={() => setAvatarFailed(true)}
-              className="w-11 h-11 rounded-full object-cover border border-[#CFE4DA] shrink-0 bg-[#EEF6F2]"
+              className="w-11 h-11 rounded-full object-cover border border-[#065F46] shrink-0 bg-[#133328]"
             />
           ) : (
-            <div className="w-11 h-11 rounded-full bg-[#EEF6F2] border border-[#CFE4DA] flex items-center justify-center text-[#2E7D62] shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#133328] border border-[#065F46] flex items-center justify-center text-[#10B981] shrink-0">
               <Leaf className="w-5 h-5" />
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-xl font-bold text-[#1F2937]">
-              Ask AirWise
+            <h1 className="text-lg sm:text-xl font-bold text-[#F1F5F9]">
+              Ask Aires
             </h1>
-            <p className="text-xs sm:text-sm text-[#4B5563]">
+            <p className="text-xs sm:text-sm text-[#94A3B8]">
               Your friendly guide to cleaner air.
             </p>
-            <p className="text-xs text-[#4B5563] mt-0.5 truncate">
+            <p className="text-xs text-[#94A3B8] mt-0.5 truncate">
               {aqiData
                 ? `${aqiData.city.name} · ${aqiData.aqi} (${aqiData.categoryLabel})${aqiData.isDemo ? ' · Demo Mode' : ''}`
                 : 'General advice mode · Live AQI unavailable'}
@@ -389,7 +389,7 @@ export function AssistantPage({
           <button
             type="button"
             onClick={() => onMessagesChange([])}
-            className="min-h-[44px] px-3.5 py-1.5 rounded-xl border border-[#E5E7EB] text-xs font-medium text-[#4B5563] hover:text-[#1F2937] hover:bg-[#F8FAF9] inline-flex items-center gap-1.5 transition-colors shrink-0"
+            className="min-h-[44px] px-3.5 py-1.5 rounded-xl border border-[#243342] text-xs font-medium text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-[#16222E] inline-flex items-center gap-1.5 transition-colors shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>New chat</span>
@@ -398,7 +398,7 @@ export function AssistantPage({
       </div>
 
       {/* Suggested questions */}
-      <div className="px-4 sm:px-5 py-3 border-b border-[#E5E7EB] bg-[#F8FAF9]">
+      <div className="px-4 sm:px-5 py-3 border-b border-[#202D3A] bg-[#0F1720]">
         <div className="flex flex-wrap gap-2">
           {SUGGESTED_QUESTIONS.map((q) => (
             <button
@@ -406,7 +406,7 @@ export function AssistantPage({
               type="button"
               disabled={sending}
               onClick={() => sendMessage(q)}
-              className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#2E7D62] hover:bg-[#EEF6F2] text-xs sm:text-sm text-[#1F2937] transition-colors text-left disabled:opacity-50"
+              className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-[#121921] border border-[#243342] hover:border-[#10B981] hover:bg-[#133328] text-xs sm:text-sm text-[#CBD5E1] transition-colors text-left disabled:opacity-50"
             >
               {q}
             </button>
@@ -426,8 +426,8 @@ export function AssistantPage({
               {aqiData ? ` in ${aqiData.city.name}` : ''}, keeping indoor air
               fresh, or choosing a lower-exposure commute.
             </div>
-            <p className="text-xs text-[#4B5563] px-1">
-              Note: AirWise offers everyday lifestyle guidance, not medical
+            <p className="text-xs text-[#94A3B8] px-1">
+              Note: Aires offers everyday lifestyle guidance, not medical
               diagnoses. If you experience severe breathing trouble, seek urgent
               medical care.
             </p>
@@ -446,8 +446,8 @@ export function AssistantPage({
                   role={msg.error ? 'alert' : undefined}
                   className={`max-w-[90%] sm:max-w-[80%] rounded-2xl rounded-tl-sm px-4 py-3.5 border ${
                     msg.error
-                      ? 'bg-[#FFF3ED] border-[#F7CDB9] text-[#9A3412]'
-                      : 'bg-white border-[#E5E7EB]'
+                      ? 'bg-[#7C2D12]/40 border-[#9A3412] text-[#FB923C]'
+                      : 'bg-[#182330] border-[#243342]'
                   }`}
                 >
                   {msg.error ? (
@@ -457,7 +457,7 @@ export function AssistantPage({
                         type="button"
                         disabled={sending}
                         onClick={() => handleRetryError(idx)}
-                        className="min-h-[40px] px-3 py-1.5 rounded-lg bg-white border border-[#F7CDB9] text-xs font-semibold text-[#9A3412] hover:bg-[#FEF2EC] inline-flex items-center gap-1.5 transition-colors"
+                        className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#7C2D12]/30 border border-[#9A3412] text-xs font-semibold text-[#FB923C] hover:bg-[#7C2D12]/50 inline-flex items-center gap-1.5 transition-colors"
                       >
                         <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Try again</span>
@@ -467,8 +467,8 @@ export function AssistantPage({
                     <div className="space-y-3">
                       <AssistantFormattedText text={msg.text} />
                       {msg.places && msg.places.length > 0 && (
-                        <div className="pt-2.5 border-t border-[#E5E7EB] space-y-1.5">
-                          <div className="text-xs font-medium text-[#4B5563]">
+                        <div className="pt-2.5 border-t border-[#243342] space-y-1.5">
+                          <div className="text-xs font-medium text-[#94A3B8]">
                             Nearby places on Google Maps
                           </div>
                           <ul className="space-y-1.5">
@@ -480,26 +480,26 @@ export function AssistantPage({
                                     href={place.uri}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="group flex items-start justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F8FAF9] hover:border-[#2E7D62] hover:bg-[#EEF6F2] px-3 py-2 text-xs transition-colors"
+                                    className="group flex items-start justify-between gap-2 rounded-xl border border-[#243342] bg-[#16222E] hover:border-[#10B981] hover:bg-[#133328] px-3 py-2 text-xs transition-colors"
                                   >
                                     <span className="flex items-start gap-2 min-w-0">
                                       <MapPin
-                                        className="w-3.5 h-3.5 text-[#2E7D62] shrink-0 mt-0.5"
+                                        className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5"
                                         aria-hidden="true"
                                       />
                                       <span className="min-w-0">
-                                        <span className="font-medium text-[#1F2937] block truncate">
+                                        <span className="font-medium text-[#F1F5F9] block truncate">
                                           {place.title}
                                         </span>
                                         {place.snippet && (
-                                          <span className="text-[#4B5563] block line-clamp-2 mt-0.5">
+                                          <span className="text-[#94A3B8] block line-clamp-2 mt-0.5">
                                             {place.snippet}
                                           </span>
                                         )}
                                       </span>
                                     </span>
                                     <ExternalLink
-                                      className="w-3.5 h-3.5 text-[#4B5563] group-hover:text-[#2E7D62] shrink-0 mt-0.5"
+                                      className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#10B981] shrink-0 mt-0.5"
                                       aria-hidden="true"
                                     />
                                   </a>
@@ -518,12 +518,12 @@ export function AssistantPage({
 
         {sending && (
           <div className="flex justify-start" role="status" aria-live="polite">
-            <div className="bg-white border border-[#E5E7EB] rounded-2xl rounded-tl-sm px-4 py-3 inline-flex items-center gap-2 text-sm text-[#4B5563]">
+            <div className="bg-[#182330] border border-[#243342] rounded-2xl rounded-tl-sm px-4 py-3 inline-flex items-center gap-2 text-sm text-[#94A3B8]">
               <Loader2
-                className="w-4 h-4 text-[#2E7D62] animate-spin"
+                className="w-4 h-4 text-[#10B981] animate-spin"
                 aria-hidden="true"
               />
-              <span>AirWise is thinking…</span>
+              <span>Aires is thinking…</span>
             </div>
           </div>
         )}
@@ -537,7 +537,7 @@ export function AssistantPage({
           e.preventDefault();
           sendMessage(input);
         }}
-        className="p-3 sm:p-4 border-t border-[#E5E7EB] bg-white space-y-1.5"
+        className="p-3 sm:p-4 border-t border-[#202D3A] bg-[#121921] space-y-1.5"
       >
         {(recording || transcribing || voiceNotice) && (
           <div
@@ -545,8 +545,8 @@ export function AssistantPage({
             aria-live="polite"
             className={`text-xs px-3 py-1.5 rounded-xl flex items-center justify-between gap-2 ${
               voiceNotice
-                ? 'bg-[#FFF3ED] text-[#9A3412] border border-[#F7CDB9]'
-                : 'bg-[#EEF6F2] text-[#23634D] border border-[#CFE4DA]'
+                ? 'bg-[#7C2D12]/40 text-[#FB923C] border border-[#9A3412]'
+                : 'bg-[#064E3B]/40 text-[#34D399] border border-[#065F46]'
             }`}
           >
             <span className="inline-flex items-center gap-1.5">
@@ -576,7 +576,7 @@ export function AssistantPage({
           </div>
         )}
 
-        <div className="flex items-center gap-2 rounded-2xl border border-[#E5E7EB] focus-within:border-[#2E7D62] bg-[#F8FAF9] focus-within:bg-white px-3 py-1.5 transition-colors">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#202D3A] focus-within:border-[#10B981] bg-[#16222E] focus-within:bg-[#1A2634] px-3 py-1.5 transition-colors">
           <input
             ref={inputRef}
             type="text"
@@ -584,9 +584,9 @@ export function AssistantPage({
             maxLength={LIMITS.MAX_CHAT_MESSAGE_CHARS}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask or speak a question about today’s air…"
-            aria-label="Ask AirWise a question"
+            aria-label="Ask Aires a question"
             disabled={sending || recording || transcribing}
-            className="flex-1 min-h-[44px] bg-transparent text-sm text-[#1F2937] placeholder:text-[#6B7280] focus:outline-none px-1"
+            className="flex-1 min-h-[44px] bg-transparent text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:outline-none px-1"
           />
           <button
             type="button"
@@ -598,8 +598,8 @@ export function AssistantPage({
             title={recording ? 'Stop recording' : 'Speak your question'}
             className={`min-h-[44px] min-w-[44px] rounded-xl flex items-center justify-center border transition-colors shrink-0 disabled:opacity-40 ${
               recording
-                ? 'bg-[#FFF3ED] border-[#F7CDB9] text-[#B91C1C] hover:bg-[#FEE2E2]'
-                : 'bg-white border-[#E5E7EB] text-[#4B5563] hover:text-[#2E7D62] hover:border-[#2E7D62]'
+                ? 'bg-[#7C2D12]/40 border-[#9A3412] text-[#FB923C] hover:bg-[#7C2D12]/60'
+                : 'bg-[#16222E] border-[#2B3F54] text-[#94A3B8] hover:text-[#10B981] hover:border-[#10B981]'
             }`}
           >
             {recording ? (
@@ -612,17 +612,17 @@ export function AssistantPage({
             type="submit"
             disabled={!input.trim() || sending || recording || transcribing}
             aria-label="Send message"
-            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#2E7D62] text-white flex items-center justify-center hover:bg-[#24654F] disabled:opacity-40 transition-colors shrink-0"
+            className="min-h-[44px] min-w-[44px] rounded-xl bg-[#059669] text-white flex items-center justify-center hover:bg-[#047857] disabled:opacity-40 transition-colors shrink-0"
           >
             <ArrowUp className="w-4 h-4" />
           </button>
         </div>
         {input.length > LIMITS.MAX_CHAT_MESSAGE_CHARS - 200 && (
-          <div className="text-right text-xs text-[#4B5563] tabular-nums pr-1">
+          <div className="text-right text-xs text-[#94A3B8] tabular-nums pr-1">
             {input.length} / {LIMITS.MAX_CHAT_MESSAGE_CHARS} characters
           </div>
         )}
-        <p className="text-xs text-[#4B5563]">
+        <p className="text-xs text-[#94A3B8]">
           Google processes messages and voice clips you send. Nearby searches
           can use your selected coordinates.
         </p>

@@ -1,14 +1,14 @@
-# AirWise – Urban Air Quality Assistant
+# Aires – Urban Air Quality Assistant
 
 **Breathe better, live smarter.**
 
-AirWise is a consumer-friendly web application that helps everyday people understand local outdoor air quality, reduce exposure to harmful pollutants, improve indoor air, and build low-emission daily habits—without complex charts or technical jargon.
+Aires is a consumer-friendly web application that helps everyday people understand local outdoor air quality, reduce exposure to harmful pollutants, improve indoor air, and build low-emission daily habits—without complex charts or technical jargon.
 
 ---
 
 ## Purpose of This Project
 
-Urban air pollution changes hour by hour, yet most air quality tools only show raw numbers without explaining what they mean for daily life. AirWise bridges that gap by turning **current regional air quality model estimates** into clear, explainable, and household-specific actions.
+Urban air pollution changes hour by hour, yet most air quality tools only show raw numbers without explaining what they mean for daily life. Aires bridges that gap by turning **current regional air quality model estimates** into clear, explainable, and household-specific actions.
 
 Every recommendation pairs **what to do** with **why it helps**—so users can make informed decisions about outdoor play, commuting, indoor air care, and cleaner neighborhood travel.
 
@@ -29,7 +29,7 @@ Every recommendation pairs **what to do** with **why it helps**—so users can m
 - **"Why It Helps" Explanations:** Powered by the **Google Gemini API** on the server (with a verified deterministic safety baseline fallback), each **Outdoor Activity**, **Indoor Air**, and **Travel Choice** card explains both the recommended step and its health or environmental impact.
 - **Cleaner Window Detection:** Highlights the cleanest upcoming time slot in the hourly outlook to help time outdoor errands and exercise.
 
-### 3. Conversational AI Assistant (`Ask AirWise`)
+### 3. Conversational AI Assistant (`Ask Aires`)
 
 - Grounded strictly in the user's live city readings, active AQI scale, household profile, and recently logged clean-air actions.
 - Explains _why_ recommendations matter, recommends cost-conscious indoor improvements and low-emission commutes, never invents AQI numbers, and enforces urgent medical care guidance for severe respiratory symptoms.
@@ -47,7 +47,7 @@ Every recommendation pairs **what to do** with **why it helps**—so users can m
 
 ---
 
-## How AirWise Helps Everyday Users
+## How Aires Helps Everyday Users
 
 - **Parents & Young Children:** Know when playground time is safe, when to shift active games indoors, and why avoiding idling outside school gates protects developing lungs.
 - **Senior Citizens & Sensitive Individuals:** Spot moderate pollution spikes early, pace gentle walks away from traffic corridors, and keep indoor dust and smoke low.
@@ -92,7 +92,7 @@ Every recommendation pairs **what to do** with **why it helps**—so users can m
 ### Prerequisites
 
 - **Node.js 22.18+** (needed to run `node server.ts` directly without flags; on Render, set `NODE_VERSION=22`)
-- A **Google Gemini API key** (for AI-personalized advice and `Ask AirWise` chat; without it, AirWise runs using the verified deterministic safety baseline).
+- A **Google Gemini API key** (for AI-personalized advice and `Ask Aires` chat; without it, Aires runs using the verified deterministic safety baseline).
 
 ### Installation & Local Development
 
@@ -136,7 +136,7 @@ npm run test:coverage # Run tests with Node's built-in coverage summary
 
 - **No Accounts or Tracking Required:** Preferences, daily checklists, chat history, and logged actions are saved in browser storage. AI requests send relevant chat, household context, and submitted voice clips to Google. Nearby-place requests can include coordinates.
 - **Server-Only API Keys:** `GEMINI_API_KEY` is read exclusively on the server and never exposed to client bundles.
-- **No Fabricated Readings & Not Medical Advice:** Live AQI metrics come only from public air quality APIs; Demo Mode is explicitly labeled. AirWise provides everyday lifestyle guidance and instructs users to seek urgent medical attention for severe breathing symptoms.
+- **No Fabricated Readings & Not Medical Advice:** Live AQI metrics come only from public air quality APIs; Demo Mode is explicitly labeled. Aires provides everyday lifestyle guidance and instructs users to seek urgent medical attention for severe breathing symptoms.
 
 ## Development and verification
 
