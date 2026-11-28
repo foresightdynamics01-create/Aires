@@ -1,0 +1,78 @@
+import type { CommuteMethod, PlanningGroup } from './types.ts';
+
+export const IMAGE_ASSETS = {
+  HERO_SKY: '/images/hero_sky_clouds.webp',
+  GUIDE_AVATAR: '/images/guide_avatar.webp',
+  ICON_OUTDOOR: '/images/icon_outdoor.webp',
+  ICON_INDOOR: '/images/icon_indoor.webp',
+  ICON_TRAVEL: '/images/icon_travel.webp',
+  ICON_ROUTINE: '/images/icon_routine.webp',
+} as const;
+
+export const PLANNING_OPTIONS: Array<{
+  value: PlanningGroup;
+  label: string;
+  shortLabel: string;
+}> = [
+  { value: 'just_me', label: 'Just me', shortLabel: 'Just me' },
+  {
+    value: 'working_professional',
+    label: 'Working professional (commute & office)',
+    shortLabel: 'Professional',
+  },
+  { value: 'family', label: 'My family', shortLabel: 'My family' },
+  {
+    value: 'young_children',
+    label: 'Young children playing outdoors',
+    shortLabel: 'Young children',
+  },
+  {
+    value: 'senior_citizens',
+    label: 'Senior citizens',
+    shortLabel: 'Senior citizens',
+  },
+  {
+    value: 'sensitive',
+    label: 'Someone sensitive to air pollution',
+    shortLabel: 'Sensitive lungs',
+  },
+];
+
+export function normalizePlanningGroup(raw: unknown): PlanningGroup {
+  if (raw === 'children_elderly') return 'young_children';
+  if (
+    raw === 'just_me' ||
+    raw === 'working_professional' ||
+    raw === 'family' ||
+    raw === 'young_children' ||
+    raw === 'senior_citizens' ||
+    raw === 'sensitive'
+  ) {
+    return raw;
+  }
+  return 'family';
+}
+
+export const COMMUTE_OPTIONS: Array<{ value: CommuteMethod; label: string }> = [
+  { value: 'walk_cycle', label: 'Walking or cycling' },
+  { value: 'public_transport', label: 'Public transport' },
+  { value: 'private_vehicle', label: 'Private vehicle' },
+  { value: 'mixed', label: 'Mixed transport' },
+];
+
+export const SUGGESTED_QUESTIONS: readonly string[] = [
+  'Is it safe for kids to play outside right now?',
+  'Where are clean-air parks or indoor spots nearby?',
+  'What is the lowest-emission commute option today?',
+  'How can I improve indoor air right now?',
+];
+
+export const LIMITS = {
+  MAX_CHAT_MESSAGE_CHARS: 2000,
+  MAX_CHAT_HISTORY_ITEMS: 12,
+  MAX_RECENT_ACTIONS: 5,
+  MAX_ACTION_TEXT_CHARS: 160,
+  MAX_CITY_QUERY_CHARS: 100,
+  MAX_CITY_NAME_CHARS: 100,
+  MAX_TRIP_DISTANCE_KM: 2000,
+} as const;

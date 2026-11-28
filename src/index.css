@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f8faf9;
+    color: #1f2937;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #2e7d62;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.overview-heading {
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(115deg, #163b43, #185654 72%, #246861);
+}
+.overview-heading h1 {
+  color: white;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.05;
+}
+.overview-heading p {
+  color: #d6efea;
+  margin-top: 0.65rem;
+}
+main h1 {
+  font-family: Georgia, serif;
+}
+@media (min-width: 900px) {
+  body {
+    background: #eef3f1;
+  }
+  main {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .desktop-navigation {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 13rem;
+    background: #f4f8f6;
+    border-right: 1px solid #ccdcd5;
+  }
+  .desktop-navigation > div {
+    height: 100%;
+    padding: 2rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .desktop-navigation nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .desktop-navigation nav button {
+    padding-inline: 1rem;
+    border-radius: 0.7rem;
+  }
+  .desktop-navigation nav [aria-current] {
+    background: #dcebe4;
+    color: #163f34;
+  }
+  .desktop-navigation nav button span {
+    display: none;
+  }
+  .desktop-navigation > div > button:last-child {
+    margin-top: auto;
+  }
+  #main-content {
+    max-width: 80rem;
+    width: calc(100% - 13rem);
+    margin-left: 13rem;
+  }
+}
